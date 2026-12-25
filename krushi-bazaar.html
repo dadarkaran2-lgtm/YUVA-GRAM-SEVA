@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14532d" />
+  <title>युवा ग्राम सेवा — नागलवाडी</title>
+
+  <!-- Leaflet Map (मोफत नकाशा लायब्ररी) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --primary: #166534;
+      --primary-dark: #14532d;
+      --accent: #22c55e;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1e0d7;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .tile .icon {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .tile .title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    .tile .desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: #dcfce7;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #062812;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    #villageMap {
+      height: 360px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .issue-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .issue-item:last-child {
+      border-bottom: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 9px 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary-dark);
+      background: #ecfdf5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <h1>युवा ग्राम सेवा — नागलवाडी</h1>
+        <p>स्वच्छता • कृषी बाजार • गाव नकाशा • मदत</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h2>नमस्कार, नागलवाडी!</h2>
+        <p>
+          युवा ग्राम सेवासंस्थेच्या माध्यमातून गावातील शेतकऱ्यांना थेट बाजारपेठ (रोपे, बियाणे, शेणखत, कडधान्य),
+          गावाचा नकाशा, स्वच्छता/समस्या नोंद आणि तातडीचे संपर्क एकाच ठिकाणी उपलब्ध आहेत.
+        </p>
+      </div>
+
+      <div class="home-grid">
+        <button class="tile" data-target="bazaar">
+          <div class="icon">🌾</div>
+          <div class="title">कृषी बाजार</div>
+          <div class="desc">रोपे, बियाणे, शेणखत, कडधान्य खरेदी-विक्री</div>
+        </button>
+        <button class="tile" data-target="map">
+          <div class="icon">🗺️</div>
+          <div class="title">गावाचा नकाशा</div>
+          <div class="desc">महत्त्वाची ठिकाणे व स्वच्छता स्पॉट्स</div>
+        </button>
+        <button class="tile" data-target="issues">
+          <div class="icon">🛠️</div>
+          <div class="title">समस्या नोंद</div>
+          <div class="desc">स्वच्छता, पाणी, दिवे व तक्रार यादी</div>
+        </button>
+        <button class="tile" data-target="help">
+          <div class="icon">📞</div>
+          <div class="title">आपत्कालीन संपर्क</div>
+          <div class="desc">वन-टॅप कॉल व स्वयंसेवक मदत</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- KRUSHI BAZAAR -->
+    <section id="view-bazaar" class="view">
+      <div class="controls">
+        <input id="bazaarSearch" class="search-box" type="search" placeholder="शेणखत, रोपे, तूर, मूग किंवा वाडी शोधा..." />
+      </div>
+
+      <div class="chips" id="bazaarChips">
+        <button class="chip active" data-cat="सर्व">सर्व</button>
+        <button class="chip" data-cat="रोपे">रोपे</button>
+        <button class="chip" data-cat="बियाणे">बियाणे</button>
+        <button class="chip" data-cat="शेणखत">शेणखत</button>
+        <button class="chip" data-cat="कडधान्य">कडधान्य</button>
+      </div>
+
+      <div class="cards" id="bazaarList"></div>
+
+      <div class="panel">
+        <h3>➕ विक्रीसाठी जाहिरात पाठवा</h3>
+        <form id="sellForm">
+          <div class="form-grid">
+            <select id="sellCat" required>
+              <option value="">प्रकार निवडा</option>
+              <option value="रोपे">रोपे</option>
+              <option value="बियाणे">बियाणे</option>
+              <option value="शेणखत">शेणखत</option>
+              <option value="कडधान्य">कडधान्य</option>
+            </select>
+            <input id="sellItem" type="text" placeholder="मालाचे नाव (उदा. गावरान शेणखत)" required />
+            <input id="sellFarmer" type="text" placeholder="शेतकऱ्याचे नाव व वाडी" required />
+            <input id="sellQty" type="text" placeholder="प्रमाण (उदा. 5 ट्रॉली / 50 किलो)" required />
+            <input id="sellPrice" type="text" placeholder="दर (उदा. ₹2,500 / ट्रॉली)" required />
+            <input id="sellPhone" type="tel" pattern="[0-9]{10}" placeholder="10 अंकी मोबाईल नंबर" required />
+          </div>
+          <button class="btn btn-wa" type="submit">WhatsApp वर पडताळणीसाठी पाठवा</button>
+          <div class="hint">स्वयंसेवकांकडून तपासल्यानंतर जाहिरात यादीत जोडली जाईल.</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VILLAGE MAP -->
+    <section id="view-map" class="view">
+      <div class="panel" style="margin-top: 0;">
+        <h3>नागलवाडी नकाशा (नमुना पिन)</h3>
+        <div id="villageMap"></div>
+        <div class="hint">
+          टीप: अचूक केंद्रासाठी <code>CONFIG.MAP_CENTER</code> मधील अक्षांश-रेखांश (lat, lng) बदला.
+        </div>
+      </div>
+    </section>
+
+    <!-- ISSUES -->
+    <section id="view-issues" class="view">
+      <div class="panel" style="margin-top: 0;">
+        <h3>नवीन समस्या / श्रमदान नोंद</h3>
+        <form id="issueForm">
+          <div class="form-grid">
+            <input id="issueTitle" type="text" placeholder="विषय (उदा. शाळेजवळ कचरा)" required />
+            <input id="issueSpot" type="text" placeholder="ठिकाण / वाडी" required />
+          </div>
+          <textarea id="issueDesc" rows="2" placeholder="थोडक्यात माहिती..." required></textarea>
+          <div style="margin-top: 10px;">
+            <button class="btn btn-call" type="submit">नोंद जतन करा (या फोनवर)</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>नोंदलेल्या समस्या</h3>
+        <div id="issueList"></div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY CONTACTS -->
+    <section id="view-help" class="view">
+      <div class="cards" id="helpList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="मुख्य मेनू">
+    <button class="nav-btn active" data-target="home">🏠 मुख्य</button>
+    <button class="nav-btn" data-target="bazaar">🌾 बाजार</button>
+    <button class="nav-btn" data-target="map">🗺️ नकाशा</button>
+    <button class="nav-btn" data-target="issues">🛠️ नोंद</button>
+    <button class="nav-btn" data-target="help">📞 मदत</button>
+  </nav>
+
+  <script>
+    const CONFIG = {
+      ADMIN_WHATSAPP: "919876543210", // तुमचा खरा 10 अंकी नंबर (91 सह) टाका
+      MAP_CENTER: [19.7515, 75.7139],
+      MAP_ZOOM: 15
+    };
+
+    const BAZAAR_ITEMS = [
+      {
+        category: "शेणखत",
+        title: "कुजलेले गावरान शेणखत",
+        farmer: "रमेश पाटील (नागलवाडी)",
+        qty: "8 ट्रॉली",
+        price: "₹2,800 / ट्रॉली",
+        phone: "919876543210"
+      },
+      {
+        category: "रोपे",
+        title: "मिरची व टोमॅटो रोपे",
+        farmer: "सविता देशमुख (मळा वस्ती)",
+        qty: "4,500 रोपे",
+        price: "₹1.50 / रोप",
+        phone: "919876543210"
+      },
+      {
+        category: "कडधान्य",
+        title: "गावरान तूर",
+        farmer: "विलास जाधव (नागलवाडी)",
+        qty: "120 किलो",
+        price: "₹115 / किलो",
+        phone: "919876543210"
+      },
+      {
+        category: "बियाणे",
+        title: "निवडलेले मूग बियाणे",
+        farmer: "प्रकाश शिंदे (वाडी विभाग)",
+        qty: "60 किलो",
+        price: "₹130 / किलो",
+        phone: "919876543210"
+      }
+    ];
+
+    const MAP_PINS = [
+      { name: "ग्रामपंचायत / केंद्र", note: "मुख्य कार्यालय", coords: CONFIG.MAP_CENTER },
+      { name: "जिल्हा परिषद शाळा", note: "स्वच्छता मोहीम पॉईंट", coords: [CONFIG.MAP_CENTER[0] + 0.0022, CONFIG.MAP_CENTER[1] + 0.0018] },
+      { name: "मुख्य मंदिर", note: "सामूहिक बैठक स्थळ", coords: [CONFIG.MAP_CENTER[0] - 0.0018, CONFIG.MAP_CENTER[1] + 0.0024] }
+    ];
+
+    const CONTACTS = [
+      { title: "रुग्णवाहिका (Ambulance)", sub: "तातडीची वैद्यकीय सेवा", phone: "108", danger: true },
+      { title: "पोलीस मदत", sub: "आपत्कालीन सेवा", phone: "112", danger: true },
+      { title: "युवा ग्राम सेवा समन्वयक", sub: "नागलवाडी स्वयंसेवक टीम", phone: "9876543210", danger: false }
+    ];
+
+    // Navigation
+    let mapInitialized = false;
+    function openView(target) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(`view-${target}`).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === target);
+      });
+
+      if (target === "map" && !mapInitialized && typeof L !== "undefined") {
+        const map = L.map("villageMap").setView(CONFIG.MAP_CENTER, CONFIG.MAP_ZOOM);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(map);
+        MAP_PINS.forEach((p) => {
+          L.marker(p.coords).addTo(map).bindPopup(`<b>${p.name}</b><br>${p.note}`);
+        });
+        mapInitialized = true;
+      }
+    }
+
+    document.querySelectorAll("[data-target]").forEach((el) => {
+      el.addEventListener("click", () => openView(el.dataset.target));
+    });
+
+    // Bazaar
+    let activeCat = "सर्व";
+    const bazaarList = document.getElementById("bazaarList");
+    const bazaarSearch = document.getElementById("bazaarSearch");
+
+    function renderBazaar() {
+      const q = bazaarSearch.value.trim().toLowerCase();
+      const rows = BAZAAR_ITEMS.filter((item) => {
+        const catOk = activeCat === "सर्व" || item.category === activeCat;
+        const textOk = !q || `${item.title} ${item.farmer} ${item.category}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      bazaarList.innerHTML = rows.length
+        ? rows.map((item) => {
+            const msg = encodeURIComponent(
+              `नमस्कार ${item.farmer}, युवा ग्राम सेवा अ‍ॅपवरून "${item.title}" (${item.price}) बद्दल विचारणा.`
+            );
+            return `
+              <article class="card">
+                <span class="badge">${item.category}</span>
+                <h3>${item.title}</h3>
+                <div class="meta">👤 ${item.farmer}<br>📦 ${item.qty}</div>
+                <div class="price">${item.price}</div>
+                <div class="actions">
+                  <a class="btn btn-call" href="tel:+${item.phone}">📞 कॉल</a>
+                  <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${item.phone}?text=${msg}">💬 WhatsApp</a>
+                </div>
+              </article>
+            `;
+          }).join("")
+        : "<p>कोणतीही नोंद सापडली नाही.</p>";
+    }
+
+    document.querySelectorAll("#bazaarChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#bazaarChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        renderBazaar();
+      });
+    });
+    bazaarSearch.addEventListener("input", renderBazaar);
+
+    document.getElementById("sellForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = encodeURIComponent(
+        `*कृषी बाजार नोंद (पडताळणीसाठी)*\n` +
+        `प्रकार: ${document.getElementById("sellCat").value}\n` +
+        `माल: ${document.getElementById("sellItem").value}\n` +
+        `शेतकरी: ${document.getElementById("sellFarmer").value}\n` +
+        `प्रमाण: ${document.getElementById("sellQty").value}\n` +
+        `दर: ${document.getElementById("sellPrice").value}\n` +
+        `मोबाईल: ${document.getElementById("sellPhone").value}`
+      );
+      window.open(`https://wa.me/${CONFIG.ADMIN_WHATSAPP}?text=${text}`, "_blank", "noopener");
+    });
+
+    // Issues (localStorage)
+    const STORAGE_KEY = "ygs_nagalwadi_issues_v1";
+    const issueList = document.getElementById("issueList");
+
+    function loadIssues() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function renderIssues() {
+      const items = loadIssues();
+      issueList.innerHTML = items.length
+        ? items.map((it) => `
+            <div class="issue-item">
+              <strong>${it.title}</strong> <span class="badge">${it.spot}</span>
+              <div class="meta">${it.desc}</div>
+            </div>
+          `).join("")
+        : "<p class='hint'>अजून कोणतीही नोंद नाही.</p>";
+    }
+
+    document.getElementById("issueForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const items = loadIssues();
+      items.unshift({
+        title: document.getElementById("issueTitle").value.trim(),
+        spot: document.getElementById("issueSpot").value.trim(),
+        desc: document.getElementById("issueDesc").value.trim()
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      e.target.reset();
+      renderIssues();
+    });
+
+    // Contacts
+    document.getElementById("helpList").innerHTML = CONTACTS.map((c) => `
+      <article class="card">
+        <h3>${c.title}</h3>
+        <div class="meta">${c.sub} • ${c.phone}</div>
+        <div class="actions">
+          <a class="btn ${c.danger ? "btn-danger" : "btn-call"}" href="tel:${c.phone}">📞 कॉल करा</a>
+        </div>
+      </article>
+    `).join("");
+
+    renderBazaar();
+    renderIssues();
+  </script>
+</body>
+</html>
