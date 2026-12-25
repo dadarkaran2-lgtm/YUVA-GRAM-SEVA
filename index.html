@@ -73,7 +73,7 @@
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .actions button { min-height: 98px; text-align: left; }
     label { display: block; font-size: 13px; font-weight: 650; margin: 10px 0 4px; }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       border: 1px solid #d6dfd9;
       border-radius: 10px;
@@ -91,6 +91,19 @@
       font-size: 12px;
       color: #684d16;
       margin-top: 10px;
+    }
+    .loc-box {
+      background: #eef6f1;
+      border: 1px solid #cfe3d7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #174638;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
     .helpline-grid {
       display: grid;
@@ -126,6 +139,26 @@
       font-weight: 700;
     }
     .tag.alert { background: #fde8ea; color: #9b1c27; }
+    .reporter-box {
+      background: #f5f8f6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
     .btn-delete { background: #fee2e2; color: #991b1b; padding: 5px 10px; font-size: 11px; margin-top: 8px; }
     nav {
       display: flex;
@@ -231,11 +264,11 @@
         <div class="actions">
           <button class="danger" onclick="openForm('alert')">
             आणीबाणीचा इशारा<br>
-            <span class="small" style="color:#ffe2e2">सायरन व अलर्ट सुरू करा</span>
+            <span class="small" style="color:#ffe2e2">पर्याय निवडा व सायरन सुरू करा</span>
           </button>
           <button class="blue" onclick="openForm('issue')">
             तक्रार नोंदवा<br>
-            <span class="small" style="color:#dceeff">फोटोसह माहिती पाठवा</span>
+            <span class="small" style="color:#dceeff">फोटो व लोकेशनसह पाठवा</span>
           </button>
           <button class="light" style="grid-column:1 / -1;" onclick="openMap()">
             गावाचा नकाशा पहा (Google Maps)
@@ -244,16 +277,42 @@
 
         <div id="entryForm" class="card hidden">
           <h2 id="formHeading">नवीन नोंद</h2>
-          <label>शीर्षक</label>
-          <input id="entryTitle" placeholder="थोडक्यात विषय">
-          <label>तपशील</label>
-          <textarea id="entryBody" placeholder="इशारा किंवा समस्येचा तपशील लिहा..."></textarea>
-          <div id="photoField">
-            <label>फोटो (पर्यायी)</label>
-            <input id="entryPhoto" type="file" accept="image/*">
+
+          <div id="alertOptionsBox" class="hidden">
+            <label>आणीबाणीचा प्रकार निवडा</label>
+            <select id="alertTypeSelect">
+              <option value="">-- पर्याय निवडा --</option>
+              <option value="आग लागली">आग लागली</option>
+              <option value="अपघात झाला">अपघात झाला</option>
+              <option value="वैद्यकीय आणीबाणी">वैद्यकीय आणीबाणी</option>
+              <option value="पूर / पाणी साचणे">पूर / पाणी साचणे</option>
+              <option value="चोरी / संशयास्पद हालचाल">चोरी / संशयास्पद हालचाल</option>
+              <option value="वीज / झाड पडणे">वीज / झाड पडणे</option>
+              <option value="वन्यप्राणी शिरकाव">वन्यप्राणी शिरकाव</option>
+            </select>
           </div>
+
+          <div id="issueFieldsBox" class="hidden">
+            <label>शीर्षक</label>
+            <input id="entryTitle" placeholder="थोडक्यात विषय">
+            <label>तपशील</label>
+            <textarea id="entryBody" placeholder="समस्येचा तपशील लिहा..."></textarea>
+            <div id="photoField">
+              <label>फोटो (पर्यायी)</label>
+              <input id="entryPhoto" type="file" accept="image/*">
+            </div>
+          </div>
+
+          <div class="loc-box">
+            <div>
+              <strong>लाइव्ह लोकेशन:</strong>
+              <div id="locationStatus">लोकेशन तपासले जात आहे...</div>
+            </div>
+            <button type="button" class="light" style="padding:7px 10px; font-size:12px;" onclick="fetchLiveLocation(true)">पुन्हा घ्या</button>
+          </div>
+
           <div style="display:flex; gap:8px; margin-top:12px;">
-            <button class="primary" style="flex:1;" onclick="submitEntry()">सबमिट करा</button>
+            <button id="submitBtn" class="primary" style="flex:1;" onclick="submitEntry()">सबमिट करा</button>
             <button class="light" onclick="closeForm()">रद्द करा</button>
           </div>
         </div>
@@ -317,8 +376,8 @@
   </nav>
 
   <script>
-    const USER_KEY = "ygs_user_mr_v3";
-    const DATA_KEY = "ygs_records_mr_v3";
+    const USER_KEY = "ygs_user_mr_v4";
+    const DATA_KEY = "ygs_records_mr_v4";
     let currentType = "issue";
     let currentFilter = "all";
     let deferredPrompt = null;
@@ -326,6 +385,8 @@
     let pendingUser = null;
     let audioCtx = null;
     let sirenInterval = null;
+    let liveLocation = null;
+    let isSubmitting = false;
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -400,6 +461,46 @@
       renderFeed();
     }
 
+    function fetchLiveLocation(showToast = false) {
+      const statusEl = document.getElementById("locationStatus");
+      liveLocation = null;
+
+      if (!navigator.geolocation) {
+        statusEl.textContent = "या डिव्हाइसवर GPS उपलब्ध नाही.";
+        return Promise.resolve(null);
+      }
+
+      statusEl.textContent = "लाइव्ह GPS लोकेशन मिळवले जात आहे...";
+
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(6));
+            const lng = Number(pos.coords.longitude.toFixed(6));
+            const accuracy = Math.round(pos.coords.accuracy || 0);
+            liveLocation = {
+              lat,
+              lng,
+              accuracy,
+              url: `https://maps.google.com/?q=${lat},${lng}`
+            };
+            statusEl.textContent = `प्राप्त झाले: ${lat}, ${lng} (±${accuracy} मी.)`;
+            if (showToast) toast("लाइव्ह लोकेशन अपडेट झाले");
+            resolve(liveLocation);
+          },
+          (err) => {
+            statusEl.textContent =
+              err.code === 1
+                ? "लोकेशन परवानगी नाकारली आहे. कृपया ब्राउझरमध्ये Location सुरू करा."
+                : "लोकेशन मिळू शकले नाही. पुन्हा प्रयत्न करा.";
+            if (showToast) toast("लाइव्ह लोकेशन मिळू शकले नाही");
+            resolve(null);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        );
+      });
+    }
+
     function playSiren() {
       stopSiren();
       document.getElementById("sirenBanner").classList.remove("hidden");
@@ -434,28 +535,57 @@
 
     function openForm(type) {
       currentType = type;
+      const isAlert = type === "alert";
       document.getElementById("formHeading").textContent =
-        type === "alert" ? "आणीबाणीचा इशारा नोंदवा" : "गावातील तक्रार नोंदवा";
-      document.getElementById("photoField").classList.toggle("hidden", type === "alert");
+        isAlert ? "आणीबाणीचा इशारा (पर्याय निवडा)" : "गावातील तक्रार नोंदवा";
+      document.getElementById("alertOptionsBox").classList.toggle("hidden", !isAlert);
+      document.getElementById("issueFieldsBox").classList.toggle("hidden", isAlert);
+      document.getElementById("alertTypeSelect").value = "";
       document.getElementById("entryForm").classList.remove("hidden");
+      fetchLiveLocation(false);
     }
 
     function closeForm() {
       document.getElementById("entryForm").classList.add("hidden");
+      document.getElementById("alertTypeSelect").value = "";
       document.getElementById("entryTitle").value = "";
       document.getElementById("entryBody").value = "";
       document.getElementById("entryPhoto").value = "";
     }
 
-    function submitEntry() {
-      const title = document.getElementById("entryTitle").value.trim();
-      const body = document.getElementById("entryBody").value.trim();
-      if (!title || !body) {
-        toast("कृपया शीर्षक आणि तपशील भरा");
-        return;
-      }
+    async function submitEntry() {
+      if (isSubmitting) return;
       const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
-      const file = document.getElementById("entryPhoto").files[0];
+      const reporterName = user.name || "नागरिक";
+      const reporterPhone = user.phone || "";
+
+      let title = "";
+      let body = "";
+
+      if (currentType === "alert") {
+        const selectedAlert = document.getElementById("alertTypeSelect").value;
+        if (!selectedAlert) {
+          toast("कृपया आणीबाणीचा पर्याय निवडा");
+          return;
+        }
+        title = selectedAlert;
+        body = "तात्काळ मदत आवश्यक — निवडलेला पर्याय: " + selectedAlert;
+      } else {
+        title = document.getElementById("entryTitle").value.trim();
+        body = document.getElementById("entryBody").value.trim();
+        if (!title || !body) {
+          toast("कृपया शीर्षक आणि तपशील भरा");
+          return;
+        }
+      }
+
+      isSubmitting = true;
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "लोकेशन व नोंद पाठवत आहे...";
+
+      const coords = liveLocation || (await fetchLiveLocation(false));
+      const file = currentType === "issue" ? document.getElementById("entryPhoto").files[0] : null;
 
       const saveRecord = (photoData) => {
         const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
@@ -464,17 +594,28 @@
           title,
           body,
           photo: photoData || "",
-          by: user.name || "नागरिक",
+          by: reporterName,
+          phone: reporterPhone,
+          location: coords,
+          status: "नोंदवलेले",
           time: new Date().toLocaleString("mr-IN")
         });
         localStorage.setItem(DATA_KEY, JSON.stringify(list));
+
+        const updates = Number(localStorage.getItem(UPDATES_KEY) || "0") + 1;
+        localStorage.setItem(UPDATES_KEY, String(updates));
+
         if (currentType === "alert") playSiren();
         closeForm();
-        toast(currentType === "alert" ? "आणीबाणीचा इशारा नोंदवला" : "तक्रार नोंदवली गेली");
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "सबमिट करा";
+        renderProfile();
+        toast(currentType === "alert" ? "आणीबाणीचा इशारा व लोकेशन पाठवले" : "तक्रार व लोकेशन नोंदवले");
         switchTab("feed");
       };
 
-      if (file && currentType === "issue") {
+      if (file) {
         const reader = new FileReader();
         reader.onload = () => saveRecord(reader.result);
         reader.readAsDataURL(file);
@@ -483,11 +624,24 @@
       }
     }
 
+    function markResolved(idx) {
+      const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      if (!list[idx]) return;
+      list[idx].status = list[idx].status === "पूर्ण झाले" ? "नोंदवलेले" : "पूर्ण झाले";
+      localStorage.setItem(DATA_KEY, JSON.stringify(list));
+      const updates = Number(localStorage.getItem(UPDATES_KEY) || "0") + 1;
+      localStorage.setItem(UPDATES_KEY, String(updates));
+      renderFeed();
+      renderProfile();
+      toast("स्थिती अपडेट झाली");
+    }
+
     function deleteEntry(idx) {
       const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
       list.splice(idx, 1);
       localStorage.setItem(DATA_KEY, JSON.stringify(list));
       renderFeed();
+      renderProfile();
       toast("नोंद हटवली गेली");
     }
 
@@ -512,37 +666,102 @@
         return;
       }
 
-      box.innerHTML = filtered.map(({ item, idx }) => `
-        <div class="item">
-          <span class="tag ${item.type === "alert" ? "alert" : ""}">
-            ${item.type === "alert" ? "आणीबाणीचा इशारा" : "गावातील तक्रार"}
-          </span>
-          <h3 style="margin:6px 0 4px;">${escapeHtml(item.title)}</h3>
-          <div>${escapeHtml(item.body)}</div>
-          ${item.photo ? `<img src="${item.photo}" alt="तक्रारीचा फोटो">` : ""}
-          <div class="small" style="margin-top:6px;">
-            नोंदवणारे: ${escapeHtml(item.by)} • ${escapeHtml(item.time)}
+      box.innerHTML = filtered.map(({ item, idx }) => {
+        const phoneText = item.phone ? `+91 ${escapeHtml(item.phone)}` : "नंबर उपलब्ध नाही";
+        const callBtn = item.phone
+          ? `<a class="btn primary" style="padding:5px 10px; font-size:11px;" href="tel:+91${escapeHtml(item.phone)}" onclick="logCall('${escapeHtml(item.phone)}','${escapeHtml(item.by || 'नागरिक')}','तक्रार कॉल')">कॉल करा</a>`
+          : "";
+        const locHtml = item.location
+          ? `<a class="map-link" href="${escapeHtml(item.location.url)}" target="_blank" rel="noopener">📍 लाइव्ह लोकेशन पहा (${escapeHtml(item.location.lat)}, ${escapeHtml(item.location.lng)})</a>`
+          : `<div class="small" style="margin-top:6px;">📍 लोकेशन उपलब्ध नाही</div>`;
+
+        return `
+          <div class="item">
+            <span class="tag ${item.type === "alert" ? "alert" : ""}">
+              ${item.type === "alert" ? "आणीबाणीचा इशारा" : "गावातील तक्रार"}
+            </span>
+            <span class="tag" style="margin-left:4px;">${escapeHtml(item.status || "नोंदवलेले")}</span>
+            <h3 style="margin:6px 0 4px;">${escapeHtml(item.title)}</h3>
+            <div>${escapeHtml(item.body)}</div>
+            ${item.photo ? `<img src="${item.photo}" alt="तक्रारीचा फोटो">` : ""}
+            ${locHtml}
+            <div class="reporter-box">
+              <div>
+                <strong>तक्रारकर्ते:</strong> ${escapeHtml(item.by || "नागरिक")}<br>
+                <span>मोबाईल: ${phoneText}</span>
+              </div>
+              ${callBtn}
+            </div>
+            <div class="small" style="margin-top:6px;">${escapeHtml(item.time)}</div>
+            <div style="display:flex; gap:6px;">
+              <button class="light" style="padding:5px 10px; font-size:11px; margin-top:8px;" onclick="markResolved(${idx})">स्थिती बदला</button>
+              <button class="btn-delete" onclick="deleteEntry(${idx})">हटवा</button>
+            </div>
           </div>
-          <button class="btn-delete" onclick="deleteEntry(${idx})">हटवा</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+    }
+
+    function renderProfile() {
+      const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+      const records = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      const calls = JSON.parse(localStorage.getItem(CALLS_KEY) || "[]");
+      const updates = Number(localStorage.getItem(UPDATES_KEY) || "0");
+
+      const name = user.name || "नागरिक";
+      document.getElementById("profileName").textContent = name;
+      document.getElementById("profilePhone").textContent = user.phone ? "+91 " + user.phone : "";
+
+      const avatarEl = document.getElementById("profileAvatar");
+      if (user.avatar) {
+        avatarEl.innerHTML = `<img src="${user.avatar}" alt="प्रोफाइल फोटो">`;
+      } else {
+        avatarEl.textContent = name.trim().slice(0, 2) || "ना";
+      }
+
+      const issuesCount = records.filter((r) => r.type === "issue").length;
+      const alertsCount = records.filter((r) => r.type === "alert").length;
+
+      document.getElementById("statIssues").textContent = String(issuesCount);
+      document.getElementById("statAlerts").textContent = String(alertsCount);
+      document.getElementById("statUpdates").textContent = String(updates);
+      document.getElementById("statCalls").textContent = String(calls.length);
+
+      const callBox = document.getElementById("callLogList");
+      if (!calls.length) {
+        callBox.innerHTML = '<p class="muted">अद्याप कोणताही कॉल नोंदवलेला नाही.</p>';
+      } else {
+        callBox.innerHTML = calls.slice(0, 10).map((c) => `
+          <div class="call-row">
+            <div>
+              <strong>${escapeHtml(c.label)}</strong> (${escapeHtml(c.number)})<br>
+              <span class="small">${escapeHtml(c.direction)}</span>
+            </div>
+            <div class="small">${escapeHtml(c.time)}</div>
+          </div>
+        `).join("");
+      }
     }
 
     function switchTab(tab) {
       document.getElementById("homePage").classList.toggle("hidden", tab !== "home");
       document.getElementById("feedPage").classList.toggle("hidden", tab !== "feed");
+      document.getElementById("profilePage").classList.toggle("hidden", tab !== "profile");
+
       document.getElementById("nHome").classList.toggle("active", tab === "home");
       document.getElementById("nFeed").classList.toggle("active", tab === "feed");
+      document.getElementById("nProfile").classList.toggle("active", tab === "profile");
+
       if (tab === "feed") renderFeed();
+      if (tab === "profile") {
+        renderProfile();
+        fetchLiveLocation(false);
+      }
     }
 
     function copyNum(num) {
       navigator.clipboard?.writeText(num);
       toast("कॉपी केले: " + num);
-    }
-
-    function openMap() {
-      window.open("https://maps.google.com/?q=Maharashtra+India", "_blank", "noopener");
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -561,7 +780,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=6").catch(() => {});
       });
     }
 
