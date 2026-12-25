@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="mr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#174638">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Yuva Gram Seva">
-  <title>Yuva Gram Seva</title>
+  <meta name="apple-mobile-web-app-title" content="युवा ग्राम सेवा">
+  <title>युवा ग्राम सेवा</title>
   <link rel="manifest" href="./manifest.json">
   <style>
     :root {
@@ -20,7 +20,7 @@
     body {
       margin: 0;
       background: var(--bg);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
       color: var(--ink);
     }
     header {
@@ -176,121 +176,121 @@
 <body>
   <div id="sirenBanner" class="hidden">
     <div>
-      <strong>Emergency Siren Active</strong>
-      <div class="small" style="color:#ffd6da">Playing alert sound</div>
+      <strong>आणीबाणीचा सायरन सुरू</strong>
+      <div class="small" style="color:#ffd6da">इशारा ध्वनी वाजत आहे</div>
     </div>
-    <button class="light" onclick="stopSiren()">Stop</button>
+    <button class="light" onclick="stopSiren()">थांबवा</button>
   </div>
   <div id="toast" class="hidden"></div>
 
   <header>
     <div>
-      <h1>Yuva Gram Seva</h1>
-      <p>Our Village • Our Responsibility • LIVE READY</p>
+      <h1>युवा ग्राम सेवा</h1>
+      <p>आमचे गाव • आमची जबाबदारी • लाइव्ह</p>
     </div>
-    <button id="installBtn" class="install-pill hidden" onclick="installPWA()">Install</button>
+    <button id="installBtn" class="install-pill hidden" onclick="installPWA()">इन्स्टॉल</button>
   </header>
 
   <main>
     <section id="authCard" class="card">
-      <h2>Citizen Login (OTP)</h2>
-      <p class="muted">Verify your mobile number to continue.</p>
+      <h2>नागरिक लॉगिन (OTP)</h2>
+      <p class="muted">पुढे जाण्यासाठी तुमचा मोबाईल नंबर पडताळा.</p>
 
       <div id="stepPhone">
-        <label>Full Name</label>
-        <input id="nameInput" placeholder="Enter your full name">
-        <label>Mobile Number (10 digits)</label>
-        <input id="phoneInput" inputmode="numeric" maxlength="10" placeholder="e.g., 9876543210">
+        <label>पूर्ण नाव</label>
+        <input id="nameInput" placeholder="तुमचे पूर्ण नाव लिहा">
+        <label>मोबाईल नंबर (१० अंकी)</label>
+        <input id="phoneInput" inputmode="numeric" maxlength="10" placeholder="उदा., 8485860574">
         <div id="recaptcha-container" style="margin-top:10px;"></div>
-        <button class="primary" style="width:100%; margin-top:12px;" onclick="sendOTP()">Send OTP</button>
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="sendOTP()">OTP पाठवा</button>
       </div>
 
       <div id="stepOtp" class="hidden">
-        <label>Enter 6-digit OTP</label>
-        <input id="otpInput" inputmode="numeric" maxlength="6" placeholder="Enter OTP">
-        <button class="primary" style="width:100%; margin-top:12px;" onclick="verifyOTP()">Verify & Login</button>
-        <button class="light" style="width:100%; margin-top:8px;" onclick="resetLogin()">Change Number</button>
+        <label>६ अंकी OTP टाका</label>
+        <input id="otpInput" inputmode="numeric" maxlength="6" placeholder="OTP टाका">
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="verifyOTP()">पडताळा आणि लॉगिन करा</button>
+        <button class="light" style="width:100%; margin-top:8px;" onclick="resetLogin()">नंबर बदला</button>
       </div>
 
       <div class="note">
-        <strong>Security Note:</strong> Local test OTP is active until Firebase Phone Auth is connected.
+        <strong>सुरक्षा सूचना:</strong> Firebase Phone Auth जोडल्याशिवाय खरा SMS OTP जाणार नाही. सध्या स्थानिक चाचणी (टेस्ट) OTP सुरू आहे.
       </div>
     </section>
 
     <section id="appSection" class="hidden">
       <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <div class="muted">Welcome,</div>
-          <h2 id="welcomeName" style="margin:2px 0 0;">Citizen</h2>
+          <div class="muted">स्वागत आहे,</div>
+          <h2 id="welcomeName" style="margin:2px 0 0;">नागरिक</h2>
           <div id="welcomePhone" class="small"></div>
         </div>
-        <button class="light" onclick="logout()">Logout</button>
+        <button class="light" onclick="logout()">बाहेर पडा</button>
       </div>
 
       <div id="homePage">
         <div class="actions">
           <button class="danger" onclick="openForm('alert')">
-            Emergency Alert<br>
-            <span class="small" style="color:#ffe2e2">Trigger siren & alert</span>
+            आणीबाणीचा इशारा<br>
+            <span class="small" style="color:#ffe2e2">सायरन व अलर्ट सुरू करा</span>
           </button>
           <button class="blue" onclick="openForm('issue')">
-            Report Issue<br>
-            <span class="small" style="color:#dceeff">Submit with photo</span>
+            तक्रार नोंदवा<br>
+            <span class="small" style="color:#dceeff">फोटोसह माहिती पाठवा</span>
           </button>
           <button class="light" style="grid-column:1 / -1;" onclick="openMap()">
-            Open Village Google Maps
+            गावाचा नकाशा पहा (Google Maps)
           </button>
         </div>
 
         <div id="entryForm" class="card hidden">
-          <h2 id="formHeading">New Entry</h2>
-          <label>Title</label>
-          <input id="entryTitle" placeholder="Short title">
-          <label>Details</label>
-          <textarea id="entryBody" placeholder="Describe the alert or issue..."></textarea>
+          <h2 id="formHeading">नवीन नोंद</h2>
+          <label>शीर्षक</label>
+          <input id="entryTitle" placeholder="थोडक्यात विषय">
+          <label>तपशील</label>
+          <textarea id="entryBody" placeholder="इशारा किंवा समस्येचा तपशील लिहा..."></textarea>
           <div id="photoField">
-            <label>Photo (Optional)</label>
+            <label>फोटो (पर्यायी)</label>
             <input id="entryPhoto" type="file" accept="image/*">
           </div>
           <div style="display:flex; gap:8px; margin-top:12px;">
-            <button class="primary" style="flex:1;" onclick="submitEntry()">Submit</button>
-            <button class="light" onclick="closeForm()">Cancel</button>
+            <button class="primary" style="flex:1;" onclick="submitEntry()">सबमिट करा</button>
+            <button class="light" onclick="closeForm()">रद्द करा</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>Emergency Helplines</h2>
+          <h2>आपत्कालीन हेल्पलाइन</h2>
           <div class="helpline-grid">
             <div class="helpline-box">
-              <strong>National Emergency</strong>
+              <strong>राष्ट्रीय आपत्कालीन</strong>
               <div class="small">112</div>
               <div class="mini-btns">
-                <a class="btn primary" href="tel:112">Call</a>
-                <button class="light" onclick="copyNum('112')">Copy</button>
+                <a class="btn primary" href="tel:112">कॉल</a>
+                <button class="light" onclick="copyNum('112')">कॉपी</button>
               </div>
             </div>
             <div class="helpline-box">
-              <strong>Police Control</strong>
+              <strong>पोलीस नियंत्रण</strong>
               <div class="small">100</div>
               <div class="mini-btns">
-                <a class="btn primary" href="tel:100">Call</a>
-                <button class="light" onclick="copyNum('100')">Copy</button>
+                <a class="btn primary" href="tel:100">कॉल</a>
+                <button class="light" onclick="copyNum('100')">कॉपी</button>
               </div>
             </div>
             <div class="helpline-box">
-              <strong>Ambulance</strong>
+              <strong>रुग्णवाहिका</strong>
               <div class="small">108</div>
               <div class="mini-btns">
-                <a class="btn primary" href="tel:108">Call</a>
-                <button class="light" onclick="copyNum('108')">Copy</button>
+                <a class="btn primary" href="tel:108">कॉल</a>
+                <button class="light" onclick="copyNum('108')">कॉपी</button>
               </div>
             </div>
             <div class="helpline-box">
-              <strong>Fire Service</strong>
+              <strong>अग्निशमन दल</strong>
               <div class="small">101</div>
               <div class="mini-btns">
-                <a class="btn primary" href="tel:101">Call</a>
-                <button class="light" onclick="copyNum('101')">Copy</button>
+                <a class="btn primary" href="tel:101">कॉल</a>
+                <button class="light" onclick="copyNum('101')">कॉपी</button>
               </div>
             </div>
           </div>
@@ -299,11 +299,11 @@
 
       <div id="feedPage" class="hidden">
         <div class="card">
-          <h2>Alerts & Village Feed</h2>
+          <h2>इशारे आणि गावातील नोंदी</h2>
           <div class="filters">
-            <button id="fAll" class="active" onclick="setFilter('all')">All</button>
-            <button id="fAlert" onclick="setFilter('alert')">Alerts</button>
-            <button id="fIssue" onclick="setFilter('issue')">Issues</button>
+            <button id="fAll" class="active" onclick="setFilter('all')">सर्व</button>
+            <button id="fAlert" onclick="setFilter('alert')">इशारे</button>
+            <button id="fIssue" onclick="setFilter('issue')">तक्रारी</button>
           </div>
           <div id="feedList"></div>
         </div>
@@ -312,13 +312,13 @@
   </main>
 
   <nav id="bottomNav" class="hidden">
-    <button id="nHome" class="active" onclick="switchTab('home')">Home</button>
-    <button id="nFeed" onclick="switchTab('feed')">Feed</button>
+    <button id="nHome" class="active" onclick="switchTab('home')">मुख्यपृष्ठ</button>
+    <button id="nFeed" onclick="switchTab('feed')">नोंदी</button>
   </nav>
 
   <script>
-    const USER_KEY = "ygs_user_en_v2";
-    const DATA_KEY = "ygs_records_en_v2";
+    const USER_KEY = "ygs_user_mr_v3";
+    const DATA_KEY = "ygs_records_mr_v3";
     let currentType = "issue";
     let currentFilter = "all";
     let deferredPrompt = null;
@@ -332,7 +332,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
+      window._t = setTimeout(() => el.classList.add("hidden"), 3000);
     }
 
     function escapeHtml(str) {
@@ -347,29 +347,34 @@
       const name = document.getElementById("nameInput").value.trim();
       const phone = document.getElementById("phoneInput").value.trim();
       if (!name || !/^\d{10}$/.test(phone)) {
-        toast("Enter a valid name and 10-digit mobile number");
+        toast("कृपया योग्य नाव आणि १० अंकी मोबाईल नंबर टाका");
         return;
       }
       pendingUser = { name, phone };
       demoOtp = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById("stepPhone").classList.add("hidden");
       document.getElementById("stepOtp").classList.remove("hidden");
-      toast("Test OTP: " + demoOtp);
+      toast("चाचणी OTP: " + demoOtp);
     }
 
     function verifyOTP() {
       const entered = document.getElementById("otpInput").value.trim();
+      if (!demoOtp) {
+        toast("OTP कालबाह्य झाला आहे. 'नंबर बदला' दाबून पुन्हा पाठवा.");
+        return;
+      }
       if (!entered || entered !== demoOtp) {
-        toast("Invalid OTP. Please try again.");
+        toast("चुकीचा OTP. कृपया पुन्हा प्रयत्न करा.");
         return;
       }
       localStorage.setItem(USER_KEY, JSON.stringify(pendingUser));
       demoOtp = null;
       initSession();
-      toast("Login successful");
+      toast("लॉगिन यशस्वी झाले");
     }
 
     function resetLogin() {
+      demoOtp = null;
       document.getElementById("stepPhone").classList.remove("hidden");
       document.getElementById("stepOtp").classList.add("hidden");
       document.getElementById("otpInput").value = "";
@@ -430,7 +435,7 @@
     function openForm(type) {
       currentType = type;
       document.getElementById("formHeading").textContent =
-        type === "alert" ? "Post Emergency Alert" : "Report Village Issue";
+        type === "alert" ? "आणीबाणीचा इशारा नोंदवा" : "गावातील तक्रार नोंदवा";
       document.getElementById("photoField").classList.toggle("hidden", type === "alert");
       document.getElementById("entryForm").classList.remove("hidden");
     }
@@ -446,7 +451,7 @@
       const title = document.getElementById("entryTitle").value.trim();
       const body = document.getElementById("entryBody").value.trim();
       if (!title || !body) {
-        toast("Please fill title and details");
+        toast("कृपया शीर्षक आणि तपशील भरा");
         return;
       }
       const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
@@ -459,13 +464,13 @@
           title,
           body,
           photo: photoData || "",
-          by: user.name || "Citizen",
-          time: new Date().toLocaleString("en-IN")
+          by: user.name || "नागरिक",
+          time: new Date().toLocaleString("mr-IN")
         });
         localStorage.setItem(DATA_KEY, JSON.stringify(list));
         if (currentType === "alert") playSiren();
         closeForm();
-        toast(currentType === "alert" ? "Emergency alert posted" : "Issue submitted");
+        toast(currentType === "alert" ? "आणीबाणीचा इशारा नोंदवला" : "तक्रार नोंदवली गेली");
         switchTab("feed");
       };
 
@@ -483,14 +488,14 @@
       list.splice(idx, 1);
       localStorage.setItem(DATA_KEY, JSON.stringify(list));
       renderFeed();
-      toast("Entry deleted");
+      toast("नोंद हटवली गेली");
     }
 
     function setFilter(f) {
       currentFilter = f;
-      ["all", "alert", "issue"].forEach((k) => {
-        document.getElementById("f" + k[0].toUpperCase() + k.slice(1))
-          .classList.toggle("active", k === f);
+      const map = { all: "fAll", alert: "fAlert", issue: "fIssue" };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id).classList.toggle("active", k === f);
       });
       renderFeed();
     }
@@ -503,22 +508,22 @@
         .filter(({ item }) => currentFilter === "all" || item.type === currentFilter);
 
       if (!filtered.length) {
-        box.innerHTML = '<p class="muted">No records found yet.</p>';
+        box.innerHTML = '<p class="muted">अद्याप कोणत्याही नोंदी नाहीत.</p>';
         return;
       }
 
       box.innerHTML = filtered.map(({ item, idx }) => `
         <div class="item">
           <span class="tag ${item.type === "alert" ? "alert" : ""}">
-            ${item.type === "alert" ? "EMERGENCY ALERT" : "VILLAGE ISSUE"}
+            ${item.type === "alert" ? "आणीबाणीचा इशारा" : "गावातील तक्रार"}
           </span>
           <h3 style="margin:6px 0 4px;">${escapeHtml(item.title)}</h3>
           <div>${escapeHtml(item.body)}</div>
-          ${item.photo ? `<img src="${item.photo}" alt="Issue photo">` : ""}
+          ${item.photo ? `<img src="${item.photo}" alt="तक्रारीचा फोटो">` : ""}
           <div class="small" style="margin-top:6px;">
-            By ${escapeHtml(item.by)} • ${escapeHtml(item.time)}
+            नोंदवणारे: ${escapeHtml(item.by)} • ${escapeHtml(item.time)}
           </div>
-          <button class="btn-delete" onclick="deleteEntry(${idx})">Delete</button>
+          <button class="btn-delete" onclick="deleteEntry(${idx})">हटवा</button>
         </div>
       `).join("");
     }
@@ -533,7 +538,7 @@
 
     function copyNum(num) {
       navigator.clipboard?.writeText(num);
-      toast("Copied: " + num);
+      toast("कॉपी केले: " + num);
     }
 
     function openMap() {
