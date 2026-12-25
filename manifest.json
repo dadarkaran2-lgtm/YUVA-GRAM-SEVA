@@ -1,11 +1,12 @@
 {
-  "name": "Yuva Gram Seva",
-  "short_name": "Yuva Gram Seva",
+  "name": "युवा ग्राम सेवा",
+  "short_name": "युवा ग्राम सेवा",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6f4",
   "theme_color": "#174638",
-  "lang": "en",
+  "lang": "mr",
   "icons": []
 }
+
