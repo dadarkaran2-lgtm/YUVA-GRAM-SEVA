@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174638">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="युवा ग्राम सेवा">
+  <title>युवा ग्राम सेवा</title>
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    :root {
+      --green: #174638;
+      --red: #a51f2b;
+      --blue: #175b86;
+      --bg: #f3f6f4;
+      --ink: #17231e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      color: var(--ink);
+    }
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 18px 16px;
+      border-radius: 0 0 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 21px; }
+    header p { margin: 3px 0 0; color: #d5eee2; font-size: 12px; }
+    .install-pill {
+      background: #ffffff24;
+      color: #fff;
+      border: 1px solid #ffffff44;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    main { max-width: 580px; margin: auto; padding: 14px 14px 96px; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      box-shadow: 0 3px 14px #132b1d10;
+    }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    .muted { color: #68756e; font-size: 13px; }
+    .small { font-size: 11px; color: #68756e; }
+    button, .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .primary { background: var(--green); color: #fff; }
+    .danger { background: var(--red); color: #fff; }
+    .blue { background: var(--blue); color: #fff; }
+    .light { background: #eaf1ed; color: var(--green); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .actions button { min-height: 98px; text-align: left; }
+    label { display: block; font-size: 13px; font-weight: 650; margin: 10px 0 4px; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #d6dfd9;
+      border-radius: 10px;
+      padding: 11px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .hidden { display: none !important; }
+    .note {
+      background: #fff5df;
+      border: 1px solid #f1dfb4;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      color: #684d16;
+      margin-top: 10px;
+    }
+    .loc-box {
+      background: #eef6f1;
+      border: 1px solid #cfe3d7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #174638;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .helpline-box {
+      border: 1px solid #e3eae5;
+      border-radius: 12px;
+      padding: 10px;
+      background: #fafcfb;
+    }
+    .mini-btns { display: flex; gap: 6px; margin-top: 8px; }
+    .mini-btns .btn, .mini-btns button { padding: 7px 8px; font-size: 12px; flex: 1; }
+    .filters { display: flex; gap: 6px; margin-bottom: 10px; }
+    .filters button { flex: 1; padding: 8px; font-size: 12px; background: #edf2ee; color: #234735; }
+    .filters button.active { background: var(--green); color: #fff; }
+    .item {
+      border: 1px solid #e3eae5;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .item img { width: 100%; border-radius: 10px; margin-top: 8px; max-height: 200px; object-fit: cover; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #edf3ef;
+      color: #315b45;
+      font-weight: 700;
+    }
+    .tag.alert { background: #fde8ea; color: #9b1c27; }
+    .reporter-box {
+      background: #f5f8f6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .btn-delete { background: #fee2e2; color: #991b1b; padding: 5px 10px; font-size: 11px; margin-top: 8px; }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--green);
+      background: #eaf1ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      border: 1px solid #e3eae5;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafcfb;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--green); }
+    .stat-num.red { color: var(--red); }
+    .stat-num.blue { color: var(--blue); }
+    .call-row {
+      border-bottom: 1px solid #edf2ee;
+      padding: 8px 0;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .call-row:last-child { border-bottom: 0; }
+    .map-frame {
+      width: 100%;
+      height: 230px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 8px;
+      background: #e6eee9;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 8px;
+      width: calc(100% - 20px);
+      max-width: 560px;
+      background: #edf2ee;
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px #00000022;
+    }
+    nav button { flex: 1; padding: 10px 4px; font-size: 12px; background: transparent; color: #234735; }
+    nav button.active { background: var(--green); color: #fff; }
+    #sirenBanner {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 540px;
+      background: var(--red);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #17231e;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div id="sirenBanner" class="hidden">
+    <div>
+      <strong>आणीबाणीचा सायरन सुरू</strong>
+      <div class="small" style="color:#ffd6da">इशारा ध्वनी वाजत आहे</div>
+    </div>
+    <button class="light" onclick="stopSiren()">थांबवा</button>
+  </div>
+  <div id="toast" class="hidden"></div>
+
+  <header>
+    <div>
+      <h1>युवा ग्राम सेवा</h1>
+      <p>आमचे गाव • आमची जबाबदारी • लाइव्ह</p>
+    </div>
+    <button id="installBtn" class="install-pill hidden" onclick="installPWA()">इन्स्टॉल</button>
+  </header>
+
+  <main>
+    <section id="authCard" class="card">
+      <h2>नागरिक लॉगिन (OTP)</h2>
+      <p class="muted">पुढे जाण्यासाठी तुमचा मोबाईल नंबर पडताळा.</p>
+
+      <div id="stepPhone">
+        <label>पूर्ण नाव</label>
+        <input id="nameInput" placeholder="तुमचे पूर्ण नाव लिहा">
+        <label>मोबाईल नंबर (१० अंकी)</label>
+        <input id="phoneInput" inputmode="numeric" maxlength="10" placeholder="उदा., 8485860574">
+        <div id="recaptcha-container" style="margin-top:10px;"></div>
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="sendOTP()">OTP पाठवा</button>
+      </div>
+
+      <div id="stepOtp" class="hidden">
+        <label>६ अंकी OTP टाका</label>
+        <input id="otpInput" inputmode="numeric" maxlength="6" placeholder="OTP टाका">
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="verifyOTP()">पडताळा आणि लॉगिन करा</button>
+        <button class="light" style="width:100%; margin-top:8px;" onclick="resetLogin()">नंबर बदला</button>
+      </div>
+
+      <div class="note">
+        <strong>सुरक्षा सूचना:</strong> Firebase Phone Auth जोडल्याशिवाय खरा SMS OTP जाणार नाही. सध्या स्थानिक चाचणी (टेस्ट) OTP सुरू आहे.
+      </div>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="muted">स्वागत आहे,</div>
+          <h2 id="welcomeName" style="margin:2px 0 0;">नागरिक</h2>
+          <div id="welcomePhone" class="small"></div>
+        </div>
+        <button class="light" onclick="logout()">बाहेर पडा</button>
+      </div>
+
+      <div id="homePage">
+        <div class="actions">
+          <button class="danger" onclick="openForm('alert')">
+            आणीबाणीचा इशारा<br>
+            <span class="small" style="color:#ffe2e2">पर्याय निवडा व सायरन सुरू करा</span>
+          </button>
+          <button class="blue" onclick="openForm('issue')">
+            तक्रार नोंदवा<br>
+            <span class="small" style="color:#dceeff">फोटो व लोकेशनसह पाठवा</span>
+          </button>
+          <button class="light" style="grid-column:1 / -1;" onclick="switchTab('profile')">
+            प्रोफाइल व गावाचा नकाशा पहा
+          </button>
+        </div>
+
+        <div id="entryForm" class="card hidden">
+          <h2 id="formHeading">नवीन नोंद</h2>
+
+          <div id="alertOptionsBox" class="hidden">
+            <label>आणीबाणीचा प्रकार निवडा</label>
+            <select id="alertTypeSelect">
+              <option value="">-- पर्याय निवडा --</option>
+              <option value="आग लागली">आग लागली</option>
+              <option value="अपघात झाला">अपघात झाला</option>
+              <option value="वैद्यकीय आणीबाणी">वैद्यकीय आणीबाणी</option>
+              <option value="पूर / पाणी साचणे">पूर / पाणी साचणे</option>
+              <option value="चोरी / संशयास्पद हालचाल">चोरी / संशयास्पद हालचाल</option>
+              <option value="वीज / झाड पडणे">वीज / झाड पडणे</option>
+              <option value="वन्यप्राणी शिरकाव">वन्यप्राणी शिरकाव</option>
+            </select>
+          </div>
+
+          <div id="issueFieldsBox" class="hidden">
+            <label>शीर्षक</label>
+            <input id="entryTitle" placeholder="थोडक्यात विषय">
+            <label>तपशील</label>
+            <textarea id="entryBody" placeholder="समस्येचा तपशील लिहा..."></textarea>
+            <div id="photoField">
+              <label>फोटो (पर्यायी)</label>
+              <input id="entryPhoto" type="file" accept="image/*">
+            </div>
+          </div>
+
+          <div class="loc-box">
+            <div>
+              <strong>लाइव्ह लोकेशन:</strong>
+              <div id="locationStatus">लोकेशन तपासले जात आहे...</div>
+            </div>
+            <button type="button" class="light" style="padding:7px 10px; font-size:12px;" onclick="fetchLiveLocation(true)">पुन्हा घ्या</button>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button id="submitBtn" class="primary" style="flex:1;" onclick="submitEntry()">सबमिट करा</button>
+            <button class="light" onclick="closeForm()">रद्द करा</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>आपत्कालीन हेल्पलाइन</h2>
+          <div class="helpline-grid">
+            <div class="helpline-box">
+              <strong>राष्ट्रीय आपत्कालीन</strong>
+              <div class="small">112</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:112" onclick="logCall('112','राष्ट्रीय आपत्कालीन')">कॉल</a>
+                <button class="light" onclick="copyNum('112')">कॉपी</button>
+              </div>
+            </div>
+            <div class="helpline-box">
+              <strong>पोलीस नियंत्रण</strong>
+              <div class="small">100</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:100" onclick="logCall('100','पोलीस नियंत्रण')">कॉल</a>
+                <button class="light" onclick="copyNum('100')">कॉपी</button>
+              </div>
+            </div>
+            <div class="helpline-box">
+              <strong>रुग्णवाहिका</strong>
+              <div class="small">108</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:108" onclick="logCall('108','रुग्णवाहिका')">कॉल</a>
+                <button class="light" onclick="copyNum('108')">कॉपी</button>
+              </div>
+            </div>
+            <div class="helpline-box">
+              <strong>अग्निशमन दल</strong>
+              <div class="small">101</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:101" onclick="logCall('101','अग्निशमन दल')">कॉल</a>
+                <button class="light" onclick="copyNum('101')">कॉपी</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="feedPage" class="hidden">
+        <div class="card">
+          <h2>इशारे आणि गावातील नोंदी</h2>
+          <div class="filters">
+            <button id="fAll" class="active" onclick="setFilter('all')">सर्व</button>
+            <button id="fAlert" onclick="setFilter('alert')">इशारे</button>
+            <button id="fIssue" onclick="setFilter('issue')">तक्रारी</button>
+          </div>
+          <div id="feedList"></div>
+        </div>
+      </div>
+
+      <div id="profilePage" class="hidden">
+        <div class="card">
+          <div class="profile-header">
+            <div id="profileAvatar" class="avatar">ना</div>
+            <div style="flex:1;">
+              <h2 id="profileName" style="margin:0;">नागरिक</h2>
+              <div id="profilePhone" class="muted"></div>
+              <label class="btn light" style="margin-top:8px; padding:6px 10px; font-size:12px;">
+                प्रोफाइल फोटो बदला
+                <input id="avatarInput" type="file" accept="image/*" class="hidden" onchange="updateAvatar(event)">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>तुमची आकडेवारी व अपडेट्स</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="small">सबमिट केलेल्या समस्या</div>
+              <div id="statIssues" class="stat-num blue">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="small">आपत्कालीन इशारे</div>
+              <div id="statAlerts" class="stat-num red">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="small">अपडेट केलेल्या नोंदी</div>
+              <div id="statUpdates" class="stat-num">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="small">फोन कॉल्स (नोंद)</div>
+              <div id="statCalls" class="stat-num">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0;">फोन कॉल्सचा डाटा</h2>
+            <button class="light" style="padding:6px 10px; font-size:12px;" onclick="addManualCall()">+ कॉल नोंदवा</button>
+          </div>
+          <p class="small" style="margin:4px 0 8px;">
+            ब्राउझर सुरक्षेमुळे डिव्हाइसवरील इनकमिंग कॉल आपोआप वाचता येत नाहीत; ॲपमधील कॉल्स व नोंदवलेले कॉल्स खाली दिसतात.
+          </p>
+          <div id="callLogList"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0;">गावाचा नकाशा</h2>
+            <button class="light" style="padding:6px 10px; font-size:12px;" onclick="refreshProfileMap()">लोकेशन अपडेट</button>
+          </div>
+          <div id="profileMapCoords" class="small" style="margin-top:4px;">महाराष्ट्र, भारत</div>
+          <iframe id="villageMapFrame" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/?q=Maharashtra,India&output=embed"></iframe>
+          <a id="profileMapExternal" class="map-link" href="https://maps.google.com/?q=Maharashtra,India" target="_blank" rel="noopener">Google Maps मध्ये पूर्ण नकाशा उघडा →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="hidden">
+    <button id="nHome" class="active" onclick="switchTab('home')">मुख्यपृष्ठ</button>
+    <button id="nFeed" onclick="switchTab('feed')">नोंदी</button>
+    <button id="nProfile" onclick="switchTab('profile')">प्रोफाइल</button>
+  </nav>
+
+  <script>
+    const USER_KEY = "ygs_user_mr_v7";
+    const DATA_KEY = "ygs_records_mr_v7";
+    const CALLS_KEY = "ygs_calls_mr_v7";
+    const UPDATES_KEY = "ygs_updates_mr_v7";
+
+    let currentType = "issue";
+    let currentFilter = "all";
+    let deferredPrompt = null;
+    let demoOtp = null;
+    let pendingUser = null;
+    let audioCtx = null;
+    let sirenInterval = null;
+    let liveLocation = null;
+    let isSubmitting = false;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function sendOTP() {
+      const name = document.getElementById("nameInput").value.trim();
+      const phone = document.getElementById("phoneInput").value.trim();
+      if (!name || !/^\d{10}$/.test(phone)) {
+        toast("कृपया योग्य नाव आणि १० अंकी मोबाईल नंबर टाका");
+        return;
+      }
+      pendingUser = { name, phone, avatar: "" };
+      demoOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("stepPhone").classList.add("hidden");
+      document.getElementById("stepOtp").classList.remove("hidden");
+      toast("चाचणी OTP: " + demoOtp);
+    }
+
+    function verifyOTP() {
+      const entered = document.getElementById("otpInput").value.trim();
+      if (!demoOtp) {
+        toast("OTP कालबाह्य झाला आहे. 'नंबर बदला' दाबून पुन्हा पाठवा.");
+        return;
+      }
+      if (!entered || entered !== demoOtp) {
+        toast("चुकीचा OTP. कृपया पुन्हा प्रयत्न करा.");
+        return;
+      }
+      localStorage.setItem(USER_KEY, JSON.stringify(pendingUser));
+      demoOtp = null;
+      initSession();
+      toast("लॉगिन यशस्वी झाले");
+    }
+
+    function resetLogin() {
+      demoOtp = null;
+      document.getElementById("stepPhone").classList.remove("hidden");
+      document.getElementById("stepOtp").classList.add("hidden");
+      document.getElementById("otpInput").value = "";
+    }
+
+    function logout() {
+      localStorage.removeItem(USER_KEY);
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("authCard").classList.remove("hidden");
+      resetLogin();
+    }
+
+    function initSession() {
+      const raw = localStorage.getItem(USER_KEY);
+      if (!raw) return;
+      const user = JSON.parse(raw);
+      document.getElementById("welcomeName").textContent = user.name;
+      document.getElementById("welcomePhone").textContent = "+91 " + user.phone;
+      document.getElementById("authCard").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      renderFeed();
+      renderProfile();
+    }
+
+    function updateAvatar(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+        user.avatar = reader.result;
+        localStorage.setItem(USER_KEY, JSON.stringify(user));
+        renderProfile();
+        toast("प्रोफाइल फोटो अपडेट झाला");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function logCall(number, label = "कॉल", direction = "आउटगोइंग") {
+      const calls = JSON.parse(localStorage.getItem(CALLS_KEY) || "[]");
+      calls.unshift({
+        number,
+        label,
+        direction,
+        time: new Date().toLocaleString("mr-IN")
+      });
+      localStorage.setItem(CALLS_KEY, JSON.stringify(calls));
+      renderProfile();
+    }
+
+    function addManualCall() {
+      const num = prompt("कोणाचा/कोणता फोन आला किंवा केला? (उदा. 9822001122):");
+      if (!num || !num.trim()) return;
+      logCall(num.trim(), "नागरिक / ग्रामस्थ", "इनकमिंग नोंद");
+      toast("कॉल नोंदवला गेला");
+    }
+
+    function fetchLiveLocation(showToast = false) {
+      const statusEl = document.getElementById("locationStatus");
+      liveLocation = null;
+
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = "या डिव्हाइसवर GPS उपलब्ध नाही.";
+        return Promise.resolve(null);
+      }
+
+      if (statusEl) statusEl.textContent = "लाइव्ह GPS लोकेशन मिळवले जात आहे...";
+
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(6));
+            const lng = Number(pos.coords.longitude.toFixed(6));
+            const accuracy = Math.round(pos.coords.accuracy || 0);
+            liveLocation = {
+              lat,
+              lng,
+              accuracy,
+              url: `https://maps.google.com/?q=${lat},${lng}`
+            };
+            if (statusEl) statusEl.textContent = `प्राप्त झाले: ${lat}, ${lng} (±${accuracy} मी.)`;
+            applyMapLocation(lat, lng);
+            if (showToast) toast("लाइव्ह लोकेशन अपडेट झाले");
+            resolve(liveLocation);
+          },
+          (err) => {
+            if (statusEl) {
+              statusEl.textContent =
+                err.code === 1
+                  ? "लोकेशन परवानगी नाकारली आहे. कृपया ब्राउझरमध्ये Location सुरू करा."
+                  : "लोकेशन मिळू शकले नाही. पुन्हा प्रयत्न करा.";
+            }
+            if (showToast) toast("लाइव्ह लोकेशन मिळू शकले नाही");
+            resolve(null);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        );
+      });
+    }
+
+    function applyMapLocation(lat, lng) {
+      const url = `https://maps.google.com/?q=${lat},${lng}`;
+      const frame = document.getElementById("villageMapFrame");
+      const coordsText = document.getElementById("profileMapCoords");
+      const extLink = document.getElementById("profileMapExternal");
+      if (frame) frame.src = `${url}&output=embed`;
+      if (coordsText) coordsText.textContent = `लाइव्ह लोकेशन: ${lat}, ${lng}`;
+      if (extLink) extLink.href = url;
+    }
+
+    function refreshProfileMap() {
+      fetchLiveLocation(true);
+    }
+
+    function playSiren() {
+      stopSiren();
+      document.getElementById("sirenBanner").classList.remove("hidden");
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let high = true;
+        sirenInterval = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = high ? 900 : 620;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+          high = !high;
+        }, 400);
+        setTimeout(stopSiren, 12000);
+      } catch (e) {}
+    }
+
+    function stopSiren() {
+      document.getElementById("sirenBanner").classList.add("hidden");
+      if (sirenInterval) clearInterval(sirenInterval);
+      sirenInterval = null;
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+        audioCtx = null;
+      }
+    }
+
+    function openForm(type) {
+      currentType = type;
+      const isAlert = type === "alert";
+      document.getElementById("formHeading").textContent =
+        isAlert ? "आणीबाणीचा इशारा (पर्याय निवडा)" : "गावातील तक्रार नोंदवा";
+      document.getElementById("alertOptionsBox").classList.toggle("hidden", !isAlert);
+      document.getElementById("issueFieldsBox").classList.toggle("hidden", isAlert);
+      document.getElementById("alertTypeSelect").value = "";
+      document.getElementById("entryForm").classList.remove("hidden");
+      fetchLiveLocation(false);
+    }
+
+    function closeForm() {
+      document.getElementById("entryForm").classList.add("hidden");
+      document.getElementById("alertTypeSelect").value = "";
+      document.getElementById("entryTitle").value = "";
+      document.getElementById("entryBody").value = "";
+      document.getElementById("entryPhoto").value = "";
+    }
+
+    async function submitEntry() {
+      if (isSubmitting) return;
+      const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+      const reporterName = user.name || "नागरिक";
+      const reporterPhone = user.phone || "";
+
+      let title = "";
+      let body = "";
+
+      if (currentType === "alert") {
+        const selectedAlert = document.getElementById("alertTypeSelect").value;
+        if (!selectedAlert) {
+          toast("कृपया आणीबाणीचा पर्याय निवडा");
+          return;
+        }
+        title = selectedAlert;
+        body = "तात्काळ मदत आवश्यक — निवडलेला पर्याय: " + selectedAlert;
+      } else {
+        title = document.getElementById("entryTitle").value.trim();
+        body = document.getElementById("entryBody").value.trim();
+        if (!title || !body) {
+          toast("कृपया शीर्षक आणि तपशील भरा");
+          return;
+        }
+      }
+
+      isSubmitting = true;
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "लोकेशन व नोंद पाठवत आहे...";
+
+      const coords = liveLocation || (await fetchLiveLocation(false));
+      const file = currentType === "issue" ? document.getElementById("entryPhoto").files[0] : null;
+
+      const saveRecord = (photoData) => {
+        const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+        list.unshift({
+          type: currentType,
+          title,
+          body,
+          photo: photoData || "",
+          by: reporterName,
+          phone: reporterPhone,
+          location: coords,
+          status: "नोंदवलेले",
+          time: new Date().toLocaleString("mr-IN")
+        });
+        localStorage.setItem(DATA_KEY, JSON.stringify(list));
+
+        const updates = Number(localStorage.getItem(UPDATES_KEY) || "0") + 1;
+        localStorage.setItem(UPDATES_KEY, String(updates));
+
+        if (currentType === "alert") playSiren();
+        closeForm();
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "सबमिट करा";
+        renderProfile();
+        toast(currentType === "alert" ? "आणीबाणीचा इशारा व लोकेशन पाठवले" : "तक्रार व लोकेशन नोंदवले");
+        switchTab("feed");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveRecord(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveRecord("");
+      }
+    }
+
+    function markResolved(idx) {
+      const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      if (!list[idx]) return;
+      list[idx].status = list[idx].status === "पूर्ण झाले" ? "नोंदवलेले" : "पूर्ण झाले";
+      localStorage.setItem(DATA_KEY, JSON.stringify(list));
+      const updates = Number(localStorage.getItem(UPDATES_KEY) || "0") + 1;
+      localStorage.setItem(UPDATES_KEY, String(updates));
+      renderFeed();
+      renderProfile();
+      toast("स्थिती अपडेट झाली");
+    }
+
+    function deleteEntry(idx) {
+      const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem(DATA_KEY, JSON.stringify(list));
+      renderFeed();
+      renderProfile();
+      toast("नोंद हटवली गेली");
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      const map = { all: "fAll", alert: "fAlert", issue: "fIssue" };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id).classList.toggle("active", k === f);
+      });
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const box = document.getElementById("feedList");
+      const all = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      const filtered = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => currentFilter === "all" || item.type === currentFilter);
+
+      if (!filtered.length) {
+        box.innerHTML = '<p class="muted">अद्याप कोणत्याही नोंदी नाहीत.</p>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(({ item, idx }) => {
+        const phoneText = item.phone ? `+91 ${escapeHtml(item.phone)}` : "नंबर उपलब्ध नाही";
+        const callBtn = item.phone
+          ? `<a class="btn primary" style="padding:5px 10px; font-size:11px;" href="tel:+91${escapeHtml(item.phone)}" onclick="logCall('${escapeHtml(item.phone)}','${escapeHtml(item.by || 'नागरिक')}','तक्रार कॉल')">कॉल करा</a>`
+          : "";
+        const locHtml = item.location
+          ? `<a class="map-link" href="${escapeHtml(item.location.url)}" target="_blank" rel="noopener">📍 लाइव्ह लोकेशन पहा (${escapeHtml(item.location.lat)}, ${escapeHtml(item.location.lng)})</a>`
+          : `<div class="small" style="margin-top:6px;">📍 लोकेशन उपलब्ध नाही</div>`;
+
+        return `
+          <div class="item">
+            <span class="tag ${item.type === "alert" ? "alert" : ""}">
+              ${item.type === "alert" ? "आणीबाणीचा इशारा" : "गावातील तक्रार"}
+            </span>
+            <span class="tag" style="margin-left:4px;">${escapeHtml(item.status || "नोंदवलेले")}</span>
+            <h3 style="margin:6px 0 4px;">${escapeHtml(item.title)}</h3>
+            <div>${escapeHtml(item.body)}</div>
+            ${item.photo ? `<img src="${item.photo}" alt="तक्रारीचा फोटो">` : ""}
+            ${locHtml}
+            <div class="reporter-box">
+              <div>
+                <strong>तक्रारकर्ते:</strong> ${escapeHtml(item.by || "नागरिक")}<br>
+                <span>मोबाईल: ${phoneText}</span>
+              </div>
+              ${callBtn}
+            </div>
+            <div class="small" style="margin-top:6px;">${escapeHtml(item.time)}</div>
+            <div style="display:flex; gap:6px;">
+              <button class="light" style="padding:5px 10px; font-size:11px; margin-top:8px;" onclick="markResolved(${idx})">स्थिती बदला</button>
+              <button class="btn-delete" onclick="deleteEntry(${idx})">हटवा</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProfile() {
+      const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+      const records = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      const calls = JSON.parse(localStorage.getItem(CALLS_KEY) || "[]");
+      const updates = Number(localStorage.getItem(UPDATES_KEY) || "0");
+
+      const name = user.name || "नागरिक";
+      document.getElementById("profileName").textContent = name;
+      document.getElementById("profilePhone").textContent = user.phone ? "+91 " + user.phone : "";
+
+      const avatarEl = document.getElementById("profileAvatar");
+      if (user.avatar) {
+        avatarEl.innerHTML = `<img src="${user.avatar}" alt="प्रोफाइल फोटो">`;
+      } else {
+        avatarEl.textContent = name.trim().slice(0, 2) || "ना";
+      }
+
+      const issuesCount = records.filter((r) => r.type === "issue").length;
+      const alertsCount = records.filter((r) => r.type === "alert").length;
+
+      document.getElementById("statIssues").textContent = String(issuesCount);
+      document.getElementById("statAlerts").textContent = String(alertsCount);
+      document.getElementById("statUpdates").textContent = String(updates);
+      document.getElementById("statCalls").textContent = String(calls.length);
+
+      const callBox = document.getElementById("callLogList");
+      if (!calls.length) {
+        callBox.innerHTML = '<p class="muted">अद्याप कोणताही कॉल नोंदवलेला नाही.</p>';
+      } else {
+        callBox.innerHTML = calls.slice(0, 10).map((c) => `
+          <div class="call-row">
+            <div>
+              <strong>${escapeHtml(c.label)}</strong> (${escapeHtml(c.number)})<br>
+              <span class="small">${escapeHtml(c.direction)}</span>
+            </div>
+            <div class="small">${escapeHtml(c.time)}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function switchTab(tab) {
+      document.getElementById("homePage").classList.toggle("hidden", tab !== "home");
+      document.getElementById("feedPage").classList.toggle("hidden", tab !== "feed");
+      document.getElementById("profilePage").classList.toggle("hidden", tab !== "profile");
+
+      document.getElementById("nHome").classList.toggle("active", tab === "home");
+      document.getElementById("nFeed").classList.toggle("active", tab === "feed");
+      document.getElementById("nProfile").classList.toggle("active", tab === "profile");
+
+      if (tab === "feed") renderFeed();
+      if (tab === "profile") {
+        renderProfile();
+        fetchLiveLocation(false);
+      }
+    }
+
+    function copyNum(num) {
+      navigator.clipboard?.writeText(num);
+      toast("कॉपी केले: " + num);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBtn").classList.remove("hidden");
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBtn").classList.add("hidden");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js?v=7").catch(() => {});
+      });
+    }
+
+    initSession();
+  </script>
+</body>
+</html>
