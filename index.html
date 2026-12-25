@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174638">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Yuva Gram Seva">
+  <title>Yuva Gram Seva</title>
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    :root {
+      --green: #174638;
+      --red: #a51f2b;
+      --blue: #175b86;
+      --bg: #f3f6f4;
+      --ink: #17231e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+    }
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 18px 16px;
+      border-radius: 0 0 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 21px; }
+    header p { margin: 3px 0 0; color: #d5eee2; font-size: 12px; }
+    .install-pill {
+      background: #ffffff24;
+      color: #fff;
+      border: 1px solid #ffffff44;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    main { max-width: 580px; margin: auto; padding: 14px 14px 90px; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      box-shadow: 0 3px 14px #132b1d10;
+    }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    .muted { color: #68756e; font-size: 13px; }
+    .small { font-size: 11px; color: #68756e; }
+    button, .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .primary { background: var(--green); color: #fff; }
+    .danger { background: var(--red); color: #fff; }
+    .blue { background: var(--blue); color: #fff; }
+    .light { background: #eaf1ed; color: var(--green); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .actions button { min-height: 98px; text-align: left; }
+    label { display: block; font-size: 13px; font-weight: 650; margin: 10px 0 4px; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid #d6dfd9;
+      border-radius: 10px;
+      padding: 11px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .hidden { display: none !important; }
+    .note {
+      background: #fff5df;
+      border: 1px solid #f1dfb4;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      color: #684d16;
+      margin-top: 10px;
+    }
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .helpline-box {
+      border: 1px solid #e3eae5;
+      border-radius: 12px;
+      padding: 10px;
+      background: #fafcfb;
+    }
+    .mini-btns { display: flex; gap: 6px; margin-top: 8px; }
+    .mini-btns .btn, .mini-btns button { padding: 7px 8px; font-size: 12px; flex: 1; }
+    .filters { display: flex; gap: 6px; margin-bottom: 10px; }
+    .filters button { flex: 1; padding: 8px; font-size: 12px; background: #edf2ee; color: #234735; }
+    .filters button.active { background: var(--green); color: #fff; }
+    .item {
+      border: 1px solid #e3eae5;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .item img { width: 100%; border-radius: 10px; margin-top: 8px; max-height: 200px; object-fit: cover; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #edf3ef;
+      color: #315b45;
+      font-weight: 700;
+    }
+    .tag.alert { background: #fde8ea; color: #9b1c27; }
+    .btn-delete { background: #fee2e2; color: #991b1b; padding: 5px 10px; font-size: 11px; margin-top: 8px; }
+    nav {
+      display: flex;
+      gap: 6px;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 8px;
+      width: calc(100% - 20px);
+      max-width: 560px;
+      background: #edf2ee;
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px #00000022;
+    }
+    nav button { flex: 1; padding: 10px 4px; font-size: 12px; background: transparent; color: #234735; }
+    nav button.active { background: var(--green); color: #fff; }
+    #sirenBanner {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 540px;
+      background: var(--red);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #17231e;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div id="sirenBanner" class="hidden">
+    <div>
+      <strong>Emergency Siren Active</strong>
+      <div class="small" style="color:#ffd6da">Playing alert sound</div>
+    </div>
+    <button class="light" onclick="stopSiren()">Stop</button>
+  </div>
+  <div id="toast" class="hidden"></div>
+
+  <header>
+    <div>
+      <h1>Yuva Gram Seva</h1>
+      <p>Our Village • Our Responsibility • LIVE READY</p>
+    </div>
+    <button id="installBtn" class="install-pill hidden" onclick="installPWA()">Install</button>
+  </header>
+
+  <main>
+    <section id="authCard" class="card">
+      <h2>Citizen Login (OTP)</h2>
+      <p class="muted">Verify your mobile number to continue.</p>
+
+      <div id="stepPhone">
+        <label>Full Name</label>
+        <input id="nameInput" placeholder="Enter your full name">
+        <label>Mobile Number (10 digits)</label>
+        <input id="phoneInput" inputmode="numeric" maxlength="10" placeholder="e.g., 9876543210">
+        <div id="recaptcha-container" style="margin-top:10px;"></div>
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="sendOTP()">Send OTP</button>
+      </div>
+
+      <div id="stepOtp" class="hidden">
+        <label>Enter 6-digit OTP</label>
+        <input id="otpInput" inputmode="numeric" maxlength="6" placeholder="Enter OTP">
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="verifyOTP()">Verify & Login</button>
+        <button class="light" style="width:100%; margin-top:8px;" onclick="resetLogin()">Change Number</button>
+      </div>
+
+      <div class="note">
+        <strong>Security Note:</strong> Local test OTP is active until Firebase Phone Auth is connected.
+      </div>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="muted">Welcome,</div>
+          <h2 id="welcomeName" style="margin:2px 0 0;">Citizen</h2>
+          <div id="welcomePhone" class="small"></div>
+        </div>
+        <button class="light" onclick="logout()">Logout</button>
+      </div>
+
+      <div id="homePage">
+        <div class="actions">
+          <button class="danger" onclick="openForm('alert')">
+            Emergency Alert<br>
+            <span class="small" style="color:#ffe2e2">Trigger siren & alert</span>
+          </button>
+          <button class="blue" onclick="openForm('issue')">
+            Report Issue<br>
+            <span class="small" style="color:#dceeff">Submit with photo</span>
+          </button>
+          <button class="light" style="grid-column:1 / -1;" onclick="openMap()">
+            Open Village Google Maps
+          </button>
+        </div>
+
+        <div id="entryForm" class="card hidden">
+          <h2 id="formHeading">New Entry</h2>
+          <label>Title</label>
+          <input id="entryTitle" placeholder="Short title">
+          <label>Details</label>
+          <textarea id="entryBody" placeholder="Describe the alert or issue..."></textarea>
+          <div id="photoField">
+            <label>Photo (Optional)</label>
+            <input id="entryPhoto" type="file" accept="image/*">
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="primary" style="flex:1;" onclick="submitEntry()">Submit</button>
+            <button class="light" onclick="closeForm()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Emergency Helplines</h2>
+          <div class="helpline-grid">
+            <div class="helpline-box">
+              <strong>National Emergency</strong>
+              <div class="small">112</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:112">Call</a>
+                <button class="light" onclick="copyNum('112')">Copy</button>
+              </div>
+            </div>
+            <div class="helpline-box">
+              <strong>Police Control</strong>
+              <div class="small">100</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:100">Call</a>
+                <button class="light" onclick="copyNum('100')">Copy</button>
+              </div>
+            </div>
+            <div class="helpline-box">
+              <strong>Ambulance</strong>
+              <div class="small">108</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:108">Call</a>
+                <button class="light" onclick="copyNum('108')">Copy</button>
+              </div>
+            </div>
+            <div class="helpline-box">
+              <strong>Fire Service</strong>
+              <div class="small">101</div>
+              <div class="mini-btns">
+                <a class="btn primary" href="tel:101">Call</a>
+                <button class="light" onclick="copyNum('101')">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="feedPage" class="hidden">
+        <div class="card">
+          <h2>Alerts & Village Feed</h2>
+          <div class="filters">
+            <button id="fAll" class="active" onclick="setFilter('all')">All</button>
+            <button id="fAlert" onclick="setFilter('alert')">Alerts</button>
+            <button id="fIssue" onclick="setFilter('issue')">Issues</button>
+          </div>
+          <div id="feedList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="hidden">
+    <button id="nHome" class="active" onclick="switchTab('home')">Home</button>
+    <button id="nFeed" onclick="switchTab('feed')">Feed</button>
+  </nav>
+
+  <script>
+    const USER_KEY = "ygs_user_en_v2";
+    const DATA_KEY = "ygs_records_en_v2";
+    let currentType = "issue";
+    let currentFilter = "all";
+    let deferredPrompt = null;
+    let demoOtp = null;
+    let pendingUser = null;
+    let audioCtx = null;
+    let sirenInterval = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function sendOTP() {
+      const name = document.getElementById("nameInput").value.trim();
+      const phone = document.getElementById("phoneInput").value.trim();
+      if (!name || !/^\d{10}$/.test(phone)) {
+        toast("Enter a valid name and 10-digit mobile number");
+        return;
+      }
+      pendingUser = { name, phone };
+      demoOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("stepPhone").classList.add("hidden");
+      document.getElementById("stepOtp").classList.remove("hidden");
+      toast("Test OTP: " + demoOtp);
+    }
+
+    function verifyOTP() {
+      const entered = document.getElementById("otpInput").value.trim();
+      if (!entered || entered !== demoOtp) {
+        toast("Invalid OTP. Please try again.");
+        return;
+      }
+      localStorage.setItem(USER_KEY, JSON.stringify(pendingUser));
+      demoOtp = null;
+      initSession();
+      toast("Login successful");
+    }
+
+    function resetLogin() {
+      document.getElementById("stepPhone").classList.remove("hidden");
+      document.getElementById("stepOtp").classList.add("hidden");
+      document.getElementById("otpInput").value = "";
+    }
+
+    function logout() {
+      localStorage.removeItem(USER_KEY);
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("authCard").classList.remove("hidden");
+      resetLogin();
+    }
+
+    function initSession() {
+      const raw = localStorage.getItem(USER_KEY);
+      if (!raw) return;
+      const user = JSON.parse(raw);
+      document.getElementById("welcomeName").textContent = user.name;
+      document.getElementById("welcomePhone").textContent = "+91 " + user.phone;
+      document.getElementById("authCard").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      renderFeed();
+    }
+
+    function playSiren() {
+      stopSiren();
+      document.getElementById("sirenBanner").classList.remove("hidden");
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let high = true;
+        sirenInterval = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = high ? 900 : 620;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+          high = !high;
+        }, 400);
+        setTimeout(stopSiren, 12000);
+      } catch (e) {}
+    }
+
+    function stopSiren() {
+      document.getElementById("sirenBanner").classList.add("hidden");
+      if (sirenInterval) clearInterval(sirenInterval);
+      sirenInterval = null;
+      if (audioCtx) {
+        audioCtx.close().catch(() => {});
+        audioCtx = null;
+      }
+    }
+
+    function openForm(type) {
+      currentType = type;
+      document.getElementById("formHeading").textContent =
+        type === "alert" ? "Post Emergency Alert" : "Report Village Issue";
+      document.getElementById("photoField").classList.toggle("hidden", type === "alert");
+      document.getElementById("entryForm").classList.remove("hidden");
+    }
+
+    function closeForm() {
+      document.getElementById("entryForm").classList.add("hidden");
+      document.getElementById("entryTitle").value = "";
+      document.getElementById("entryBody").value = "";
+      document.getElementById("entryPhoto").value = "";
+    }
+
+    function submitEntry() {
+      const title = document.getElementById("entryTitle").value.trim();
+      const body = document.getElementById("entryBody").value.trim();
+      if (!title || !body) {
+        toast("Please fill title and details");
+        return;
+      }
+      const user = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+      const file = document.getElementById("entryPhoto").files[0];
+
+      const saveRecord = (photoData) => {
+        const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+        list.unshift({
+          type: currentType,
+          title,
+          body,
+          photo: photoData || "",
+          by: user.name || "Citizen",
+          time: new Date().toLocaleString("en-IN")
+        });
+        localStorage.setItem(DATA_KEY, JSON.stringify(list));
+        if (currentType === "alert") playSiren();
+        closeForm();
+        toast(currentType === "alert" ? "Emergency alert posted" : "Issue submitted");
+        switchTab("feed");
+      };
+
+      if (file && currentType === "issue") {
+        const reader = new FileReader();
+        reader.onload = () => saveRecord(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveRecord("");
+      }
+    }
+
+    function deleteEntry(idx) {
+      const list = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem(DATA_KEY, JSON.stringify(list));
+      renderFeed();
+      toast("Entry deleted");
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      ["all", "alert", "issue"].forEach((k) => {
+        document.getElementById("f" + k[0].toUpperCase() + k.slice(1))
+          .classList.toggle("active", k === f);
+      });
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const box = document.getElementById("feedList");
+      const all = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+      const filtered = all
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => currentFilter === "all" || item.type === currentFilter);
+
+      if (!filtered.length) {
+        box.innerHTML = '<p class="muted">No records found yet.</p>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(({ item, idx }) => `
+        <div class="item">
+          <span class="tag ${item.type === "alert" ? "alert" : ""}">
+            ${item.type === "alert" ? "EMERGENCY ALERT" : "VILLAGE ISSUE"}
+          </span>
+          <h3 style="margin:6px 0 4px;">${escapeHtml(item.title)}</h3>
+          <div>${escapeHtml(item.body)}</div>
+          ${item.photo ? `<img src="${item.photo}" alt="Issue photo">` : ""}
+          <div class="small" style="margin-top:6px;">
+            By ${escapeHtml(item.by)} • ${escapeHtml(item.time)}
+          </div>
+          <button class="btn-delete" onclick="deleteEntry(${idx})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      document.getElementById("homePage").classList.toggle("hidden", tab !== "home");
+      document.getElementById("feedPage").classList.toggle("hidden", tab !== "feed");
+      document.getElementById("nHome").classList.toggle("active", tab === "home");
+      document.getElementById("nFeed").classList.toggle("active", tab === "feed");
+      if (tab === "feed") renderFeed();
+    }
+
+    function copyNum(num) {
+      navigator.clipboard?.writeText(num);
+      toast("Copied: " + num);
+    }
+
+    function openMap() {
+      window.open("https://maps.google.com/?q=Maharashtra+India", "_blank", "noopener");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBtn").classList.remove("hidden");
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBtn").classList.add("hidden");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    initSession();
+  </script>
+</body>
+</html>
