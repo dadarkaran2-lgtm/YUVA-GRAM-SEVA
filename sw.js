@@ -1,4 +1,4 @@
-const CACHE_NAME = "yuva-gram-seva-v5";
+const CACHE_NAME = "yuva-gram-seva-v7";
 const FILES = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
